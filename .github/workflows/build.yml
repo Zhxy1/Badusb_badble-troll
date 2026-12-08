@@ -1,0 +1,30 @@
+name: Build TROLL OS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Build firmware
+        run: pio run -e t-embed-cc1101
+
+      - name: Save firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: TROLL-OS-firmware
+          path: .pio/build/t-embed-cc1101/firmware.bin
