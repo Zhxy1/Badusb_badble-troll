@@ -22,9 +22,10 @@ jobs:
 
       - name: Build firmware
         run: pio run -e t-embed-cc1101
+        working-directory: TROLL_OS
 
       - name: Save firmware
         uses: actions/upload-artifact@v4
         with:
           name: TROLL-OS-firmware
-          path: .pio/build/t-embed-cc1101/firmware.bin
+          path: TROLL_OS/.pio/build/t-embed-cc1101/firmware.bin
